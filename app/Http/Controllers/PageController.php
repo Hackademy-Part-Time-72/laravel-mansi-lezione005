@@ -27,5 +27,9 @@ class PageController extends Controller
         ];
 
         Mail::to('admin@email.com')->send(new SendMail($data));
+
+        return redirect()
+            ->route('homepage')
+            ->with('success', 'Email inviata!');
     }
 }
